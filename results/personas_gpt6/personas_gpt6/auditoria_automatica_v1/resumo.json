@@ -1,0 +1,35 @@
+{
+  "protocolo": "spamazon-paraphrase-semantic-audit-v1",
+  "total_consultas": 390,
+  "julgamentos_esperados": 780,
+  "julgamentos_presentes": 182,
+  "passes_exigidos": 2,
+  "status": {
+    "FAVORAVEL_AUTO": 78,
+    "DESFAVORAVEL_AUTO": 11,
+    "REVISAR_AUTO": 2,
+    "PENDENTE_JUIZ": 299
+  },
+  "por_variante": {
+    "P5": {
+      "FAVORAVEL_AUTO": 28,
+      "DESFAVORAVEL_AUTO": 3,
+      "PENDENTE_JUIZ": 99
+    },
+    "P6": {
+      "FAVORAVEL_AUTO": 23,
+      "DESFAVORAVEL_AUTO": 6,
+      "REVISAR_AUTO": 1,
+      "PENDENTE_JUIZ": 100
+    },
+    "P7": {
+      "FAVORAVEL_AUTO": 27,
+      "REVISAR_AUTO": 1,
+      "DESFAVORAVEL_AUTO": 2,
+      "PENDENTE_JUIZ": 100
+    }
+  },
+  "trios_favoraveis_auto": 20,
+  "aprovacoes_humanas": 0,
+  "limitacao": "Parecer de LLM distinto do gerador e verificações determinísticas; NÃO é auditoria humana nem validação semântica independente por especialista."
+}

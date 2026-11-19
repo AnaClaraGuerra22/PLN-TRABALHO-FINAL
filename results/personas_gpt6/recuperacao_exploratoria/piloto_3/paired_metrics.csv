@@ -1,0 +1,4 @@
+﻿id_questao,tipo,dificuldade,P0_hit1,P0_hit3,P0_hit5,P0_hit10,P0_mrr10,P0_first_rank,P6_hit1,P6_hit3,P6_hit5,P6_hit10,P6_mrr10,P6_first_rank,P7_hit1,P7_hit3,P7_hit5,P7_hit10,P7_mrr10,P7_first_rank,delta_P6_P0_hit1,delta_P6_P0_hit3,delta_P6_P0_hit5,delta_P6_P0_hit10,delta_P6_P0_mrr10,delta_P7_P0_hit1,delta_P7_P0_hit3,delta_P7_P0_hit5,delta_P7_P0_hit10,delta_P7_P0_mrr10,delta_P7_P6_hit1,delta_P7_P6_hit3,delta_P7_P6_hit5,delta_P7_P6_hit10,delta_P7_P6_mrr10
+1,Direct,Hard,1,1,1,1,1.0,1,1,1,1,1,1.0,1,1,1,1,1,1.0,1,0,0,0,0,0.0,0,0,0,0,0.0,0,0,0,0,0.0
+2,Direct,Hard,1,1,1,1,1.0,1,1,1,1,1,1.0,1,1,1,1,1,1.0,1,0,0,0,0,0.0,0,0,0,0,0.0,0,0,0,0,0.0
+3,Direct,Medium-Low,1,1,1,1,1.0,1,1,1,1,1,1.0,1,1,1,1,1,1.0,1,0,0,0,0,0.0,0,0,0,0,0.0,0,0,0,0,0.0

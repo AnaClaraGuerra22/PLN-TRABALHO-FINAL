@@ -1,0 +1,22 @@
+{
+  "judge_protocol": "spamazon-expA-judge-v1",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_temperature": 0.0,
+  "judge_seed": 42,
+  "judge_max_completion_tokens": 2048,
+  "judge_reasoning_effort": "medium",
+  "criteria": [
+    "correcao_factual",
+    "completude",
+    "coerencia"
+  ],
+  "scale": "Likert 1-5; rubric in this notebook",
+  "rubric_sha256": "08dcc54d747b87d41fcb3707730046ed7a0d04fb66697555866dc75f1b9bed4b",
+  "source_hashes": {
+    "answers.jsonl": "3bf0313699301fc140926ce07ce368ee2647e86da6cb46fd9b8a18467a0b703d",
+    "judge_inputs_PENDENTE.csv": "4c09ee469713e2df2a43f994654fad21ac8327789b699a1c815da022dd4e0725",
+    "manifest.json": "66dddfc5e15a9125d609aae08fe73aff398ea241df0240913f9771835c3c07b6"
+  },
+  "blinding": "question + gabarito + candidate answer only; no variant, id or finish reason",
+  "review_status": "automatico; nao validado por humanos"
+}

@@ -1,0 +1,44 @@
+PLN — PROJETO AMAZONIAEXPERT / P0 A P7
+=======================================
+
+1. Abra a pasta do projeto no VS Code (Windows).
+2. No PowerShell, instale a estrutura Python:
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -e ".[retrieval,test]"
+   python -m spacy download en_core_web_sm
+
+3. Confira o benchmark que JÁ está neste pacote:
+   python -m pln_experiment.cli validate
+   pytest -q
+
+4. Instale/abra o Ollama; baixe o Qwen:
+   ollama pull qwen2.5:3b
+   (ollama serve, caso o Ollama não esteja rodando)
+
+5. Piloto com as três primeiras perguntas:
+   python -m pln_experiment.cli generate --limit 3
+   python -m pln_experiment.cli review-export
+
+6. Abra data/generated/review_paraphrases.csv. Revise e coloque
+   review_status=approved/rejected/pending para cada paráfrase.
+   python -m pln_experiment.cli review-import
+
+7. Gerar 390 paráfrases (130 perguntas x 3):
+   python -m pln_experiment.cli generate
+   python -m pln_experiment.cli review-export
+   (revisar e importar novamente)
+
+8. Para rodar recuperação de verdade, É OBRIGATÓRIO fornecer
+   chunks.jsonl ou o caminho + nome da coleção original do ChromaDB.
+   Veja README.md seção 3 (Conectar o corpus original).
+
+9. Com o corpus inserido:
+   python -m pln_experiment.cli validate --chunks
+   python -m pln_experiment.cli build
+   python -m pln_experiment.cli retrieve
+   python -m pln_experiment.cli analyze
+
+ATENÇÃO: Nenhum resultado real foi fabricado; o benchmark existe,
+mas chunks/index e o Ollama local não foram enviados a esta conversa.
+O guia completo é o README.md.

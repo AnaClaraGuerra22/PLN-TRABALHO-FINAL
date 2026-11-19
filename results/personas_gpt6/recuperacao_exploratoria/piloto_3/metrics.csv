@@ -1,0 +1,7 @@
+﻿id_questao,variant,tipo,dificuldade,target,source_generator,audit_status,approved,mechanical_flags,first_rank,mrr10,hit1,hit3,hit5,hit10
+1,P6,Direct,Hard,chapter_06,GPT-6 via ChatGPT,REVISAR,0,,1,1.0,1,1,1,1
+1,P7,Direct,Hard,chapter_06,GPT-6 via ChatGPT,REVISAR,0,,1,1.0,1,1,1,1
+2,P6,Direct,Hard,chapter_34,GPT-6 via ChatGPT,REVISAR,0,,1,1.0,1,1,1,1
+2,P7,Direct,Hard,chapter_34,GPT-6 via ChatGPT,REVISAR,0,,1,1.0,1,1,1,1
+3,P6,Direct,Medium-Low,chapter_33,GPT-6 via ChatGPT,REVISAR,0,,1,1.0,1,1,1,1
+3,P7,Direct,Medium-Low,chapter_33,GPT-6 via ChatGPT,REVISAR,0,,1,1.0,1,1,1,1

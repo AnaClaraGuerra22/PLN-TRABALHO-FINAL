@@ -1,0 +1,26 @@
+{
+  "evaluation_type": "EXPLORATORIA_NAO_AUDITADA",
+  "generator": "GPT-6 via ChatGPT",
+  "warning": "Paráfrases não validadas semanticamente por revisor independente; não inferir causalidade nem equivalência estabelecida.",
+  "ids_evaluated": [
+    1,
+    2,
+    3
+  ],
+  "requested": 3,
+  "source_csv": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\personas_gpt6\\review_P6_P7_GPT6_PENDENTE.csv",
+  "csv_sha256": "a2d47b6eb38ba4bd6d984a229253b7be974f39cab8b62743a740a81dc487a933",
+  "questions_sha256": "39cff97c889abaa487a4d8937c30c180b39619b8080b5d506a9771750b1fed4c",
+  "p0_history": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\raw\\controlled_rankings.csv",
+  "p0_history_sha256": "5ded1f649975a15ef238e1cbd9b2504656355aa5d8ed17db862ff371129ee6d2",
+  "p0_db": "C:\\PLN_EXPERIMENTOS\\VECTOR_DB_CONTROLLED\\P0",
+  "collection": "langchain",
+  "n_chunks": 6900,
+  "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+  "embedding_dimension": 768,
+  "top_k": 10,
+  "normalization": "same encoder/settings as historical P5",
+  "question_relevance_proxy": "capitulo_alvo (capítulo de origem), não anotação de relevância por chunk",
+  "note": "P5 pré-existente não foi recalculada; comparação P5 deve ser feita separadamente e declarar troca do gerador.",
+  "run_utc": "2026-10-24T23:22:12.291384+00:00"
+}

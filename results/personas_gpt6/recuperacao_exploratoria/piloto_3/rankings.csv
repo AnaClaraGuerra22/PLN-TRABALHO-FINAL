@@ -1,0 +1,61 @@
+﻿id_questao,variant,rank,chunk_id,chapter_id,target,hit,distance,source
+1,P6,1,e3a48771-3257-4b47-99ce-8f167291aa23,chapter_06,chapter_06,1,0.460510790348053,Part_I_Cap_06_Biogeochemical Cycles in the Amazon.pdf
+1,P6,2,b3eeea3c-2558-427d-8dc6-2b9765abe5ea,chapter_23,chapter_06,0,0.4870556592941284,"Part_II_Cap_23_Impacts of Deforestation and Climate Change on Biodiversity, Ecological Processes, and Environmental Adaptation.pdf"
+1,P6,3,15aa94f1-7599-4281-a315-560c3539fdcc,chapter_06,chapter_06,1,0.508971631526947,Part_I_Cap_06_Biogeochemical Cycles in the Amazon.pdf
+1,P6,4,11be150a-1ac8-44d9-8245-b7a534a3235b,chapter_04,chapter_06,0,0.5265598297119141,Part_I_Cap_04_Amazonian Ecosystems and Their Ecological Functions.pdf
+1,P6,5,377ee9f2-8fd2-41b7-b9ab-1f16259823f2,chapter_06,chapter_06,1,0.5376859307289124,Part_I_Cap_06_Biogeochemical Cycles in the Amazon.pdf
+1,P6,6,ecd7ede1-169c-4695-a85f-833c250cdbfd,chapter_23,chapter_06,0,0.5493497848510742,"Part_II_Cap_23_Impacts of Deforestation and Climate Change on Biodiversity, Ecological Processes, and Environmental Adaptation.pdf"
+1,P6,7,a1b7641e-a324-41c4-9436-ef1c2f95c876,chapter_15,chapter_06,0,0.5573605298995972,"Part_II_Cap_15_Complex, Diverse, and Changing Agribusiness and Livelihood Systems in the Amazon.pdf"
+1,P6,8,9789ba69-21bd-4ae5-be4c-caa3ea38d4b4,chapter_29,chapter_06,0,0.5590816736221313,Part_III_Cap_29_Restoration priorities and benefits within landscapes and catchments and across the Amazon Basin.pdf
+1,P6,9,16d8ff29-984e-476b-a6c5-8f3c9fe1ab47,chapter_04,chapter_06,0,0.5615555644035339,Part_I_Cap_04_Amazonian Ecosystems and Their Ecological Functions.pdf
+1,P6,10,b402a723-6078-41e8-8d6d-9df476fa328d,chapter_06,chapter_06,1,0.5863948464393616,Part_I_Cap_06_Biogeochemical Cycles in the Amazon.pdf
+1,P7,1,e3a48771-3257-4b47-99ce-8f167291aa23,chapter_06,chapter_06,1,0.42673259973526,Part_I_Cap_06_Biogeochemical Cycles in the Amazon.pdf
+1,P7,2,9789ba69-21bd-4ae5-be4c-caa3ea38d4b4,chapter_29,chapter_06,0,0.441648930311203,Part_III_Cap_29_Restoration priorities and benefits within landscapes and catchments and across the Amazon Basin.pdf
+1,P7,3,15aa94f1-7599-4281-a315-560c3539fdcc,chapter_06,chapter_06,1,0.44704416394233704,Part_I_Cap_06_Biogeochemical Cycles in the Amazon.pdf
+1,P7,4,dbb44653-d774-4940-a228-22fa4b8c4e12,chapter_23,chapter_06,0,0.4861839711666107,"Part_II_Cap_23_Impacts of Deforestation and Climate Change on Biodiversity, Ecological Processes, and Environmental Adaptation.pdf"
+1,P7,5,11be150a-1ac8-44d9-8245-b7a534a3235b,chapter_04,chapter_06,0,0.4998956322669983,Part_I_Cap_04_Amazonian Ecosystems and Their Ecological Functions.pdf
+1,P7,6,a6dbc638-9b35-41ac-92f6-8d0a02279d6c,chapter_06,chapter_06,1,0.5027182698249817,Part_I_Cap_06_Biogeochemical Cycles in the Amazon.pdf
+1,P7,7,80d534d7-410e-4661-875c-5f21c84e7a4b,cross_chapter_1,chapter_06,0,0.5057381391525269,Part_I_Cap_01_Cross Chapter 1 The Amazon Carbon Budget.pdf
+1,P7,8,a1b7641e-a324-41c4-9436-ef1c2f95c876,chapter_15,chapter_06,0,0.515081524848938,"Part_II_Cap_15_Complex, Diverse, and Changing Agribusiness and Livelihood Systems in the Amazon.pdf"
+1,P7,9,54a4e8e9-156f-4b51-8358-2611aeb08662,chapter_06,chapter_06,1,0.5151299238204956,Part_I_Cap_06_Biogeochemical Cycles in the Amazon.pdf
+1,P7,10,92a5b81f-70bd-4a34-b7d4-c1d65f54db9f,chapter_06,chapter_06,1,0.5170816779136658,Part_I_Cap_06_Biogeochemical Cycles in the Amazon.pdf
+2,P6,1,ba9d66b4-3318-4698-baab-355b4f374831,chapter_34,chapter_34,1,0.4392412602901459,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P6,2,af8a874d-0970-4404-8251-2b4db004f2c7,chapter_34,chapter_34,1,0.46973717212677,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P6,3,6d7bfb46-0ec4-45ae-a5e8-82277e89e539,chapter_34,chapter_34,1,0.4732864499092102,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P6,4,836c1d5d-f6c7-43f2-803b-443d400dfa7c,chapter_34,chapter_34,1,0.4953466057777405,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P6,5,7b04d434-4458-493e-93cb-d3dd617d8e8b,chapter_34,chapter_34,1,0.5016270875930786,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P6,6,f19de105-2e1d-4fd1-8e64-85eb51e65e01,chapter_34,chapter_34,1,0.5026317238807678,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P6,7,2bd681fa-c171-4ccd-9b44-6080ab96930c,chapter_34,chapter_34,1,0.5166553258895874,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P6,8,02add963-4176-468b-a843-65483fc3f392,chapter_34,chapter_34,1,0.5202645063400269,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P6,9,73554937-6c4b-441b-b56c-ddb5eeceaeb9,chapter_34,chapter_34,1,0.522207498550415,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P6,10,09d8cb6b-5f26-43e9-ba91-0a1e3c4e4df4,chapter_34,chapter_34,1,0.5265592336654663,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P7,1,af8a874d-0970-4404-8251-2b4db004f2c7,chapter_34,chapter_34,1,0.5116844177246094,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P7,2,ba9d66b4-3318-4698-baab-355b4f374831,chapter_34,chapter_34,1,0.5126000046730042,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P7,3,2bd681fa-c171-4ccd-9b44-6080ab96930c,chapter_34,chapter_34,1,0.5131958723068237,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P7,4,6d7bfb46-0ec4-45ae-a5e8-82277e89e539,chapter_34,chapter_34,1,0.5170393586158752,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P7,5,836c1d5d-f6c7-43f2-803b-443d400dfa7c,chapter_34,chapter_34,1,0.538170337677002,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P7,6,3d6037e0-dbb5-48ad-92f3-96a954bae342,chapter_34,chapter_34,1,0.5382236242294312,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P7,7,b61bd214-5c87-4068-8e09-0aaa54e5e341,chapter_34,chapter_34,1,0.5400082468986511,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P7,8,f19de105-2e1d-4fd1-8e64-85eb51e65e01,chapter_34,chapter_34,1,0.5404455661773682,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+2,P7,9,f7a05db3-9857-4416-a6d9-3896ce1c8164,chapter_14,chapter_34,0,0.5484926104545593,"Part_II_Cap_14_Amazon in Motion Changing Politics, Development Strategies, Peoples, Landscapes, and Livelihoods.pdf"
+2,P7,10,29a5e665-004a-4093-93ce-47175c33ce1b,chapter_34,chapter_34,1,0.552065908908844,Part_III_Cap_34_Boosting relations between the Amazon forest and its globalizing cities.pdf
+3,P6,1,979cc96a-6d2e-4bf5-b0d5-d9f27af7121a,chapter_33,chapter_33,1,0.5316899418830872,Part_III_Cap_33_Connecting and sharing diverse knowledges to support sustainable pathways in the Amazon.pdf
+3,P6,2,07d3f1c6-4400-4103-b85b-e6d98303881d,chapter_31,chapter_33,0,0.6490550637245178,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P6,3,eafcaa32-8612-4266-aee6-4f2bf77ef648,chapter_33,chapter_33,1,0.6871109008789062,Part_III_Cap_33_Connecting and sharing diverse knowledges to support sustainable pathways in the Amazon.pdf
+3,P6,4,9848129e-4265-4b1d-8d46-090c6f9d8147,chapter_31,chapter_33,0,0.7120007872581482,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P6,5,52882f50-7f66-4917-bc9e-05215462daa0,chapter_18,chapter_33,0,0.7295780181884766,"Part_II_Cap_18_Globalization, Extractivism, and Social Exclusion Country-Specific Manifestations.pdf"
+3,P6,6,57ab5a69-44ed-4372-a92b-c17bb553d28f,chapter_31,chapter_33,0,0.7337588667869568,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P6,7,425c3ab0-723f-48a1-9795-5177f3997934,chapter_31,chapter_33,0,0.7414581179618835,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P6,8,d62e41a6-6232-4fdd-bb88-f967dd8aaf96,chapter_31,chapter_33,0,0.7519866228103638,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P6,9,116d06e8-37bc-4da7-a155-58d63b1441b4,chapter_31,chapter_33,0,0.7680224180221558,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P6,10,55777081-4e99-41e0-8d39-bf75b4dad1bc,chapter_31,chapter_33,0,0.7695189714431763,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P7,1,979cc96a-6d2e-4bf5-b0d5-d9f27af7121a,chapter_33,chapter_33,1,0.5408863425254822,Part_III_Cap_33_Connecting and sharing diverse knowledges to support sustainable pathways in the Amazon.pdf
+3,P7,2,07d3f1c6-4400-4103-b85b-e6d98303881d,chapter_31,chapter_33,0,0.5788834691047668,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P7,3,9848129e-4265-4b1d-8d46-090c6f9d8147,chapter_31,chapter_33,0,0.6351797580718994,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P7,4,e7cdabf8-d0a1-4422-a501-1695e22d9db6,chapter_26,chapter_33,0,0.7030045986175537,Part_III_Cap_26_Sustainable Development Goals (SDGs) and the Amazon.pdf
+3,P7,5,52882f50-7f66-4917-bc9e-05215462daa0,chapter_18,chapter_33,0,0.706709623336792,"Part_II_Cap_18_Globalization, Extractivism, and Social Exclusion Country-Specific Manifestations.pdf"
+3,P7,6,425c3ab0-723f-48a1-9795-5177f3997934,chapter_31,chapter_33,0,0.7078684568405151,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P7,7,d62e41a6-6232-4fdd-bb88-f967dd8aaf96,chapter_31,chapter_33,0,0.7080952525138855,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P7,8,ff909614-30fd-44ad-aca2-2f30e0d992a2,chapter_31,chapter_33,0,0.718956470489502,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"
+3,P7,9,eafcaa32-8612-4266-aee6-4f2bf77ef648,chapter_33,chapter_33,1,0.722122073173523,Part_III_Cap_33_Connecting and sharing diverse knowledges to support sustainable pathways in the Amazon.pdf
+3,P7,10,57ab5a69-44ed-4372-a92b-c17bb553d28f,chapter_31,chapter_33,0,0.7223485708236694,"Part_III_Cap_31_Strengthening land and natural resource governance and management Protected areas, Indigenous lands, and local communities’ territories.pdf"

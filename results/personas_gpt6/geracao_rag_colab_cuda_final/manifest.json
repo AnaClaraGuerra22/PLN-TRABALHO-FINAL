@@ -1,0 +1,23 @@
+{
+  "protocol": "spamazon-persona-rag-pilot-v2-colab-cuda-v1",
+  "source_bundle_sha256": "cb5ca813c6c8ca20d546dadec489e9bc853a005c2dd39a305189dc4c0b8f8b17",
+  "source_prompts_sha256": "d49b8543df610fb5aa5654eb455d50f4dc9ce68d1e5054076d929b8f7c5a07cc",
+  "model_name": "ClimateChat.i1-Q4_K_M.gguf",
+  "model_size_bytes": 4549684512,
+  "model_sha256": "ebc1031587b4688902dcdc375f62d9be1d6796d2754a7145b34e8d7ee6a8a2af",
+  "llama_cpp_python_version": "0.3.36",
+  "n_ctx": 4096,
+  "max_tokens": 384,
+  "seed": 42,
+  "temperature": 0.1,
+  "top_p": 0.9,
+  "top_k": 40,
+  "repeat_penalty": 1.15,
+  "stop": [
+    "</s>",
+    "Question:",
+    "[INST]"
+  ],
+  "n_gpu_layers": -1,
+  "n_batch": 128
+}

@@ -1,0 +1,78 @@
+{
+  "protocol": "spamazon-persona-rag-pilot-v2-cpu",
+  "selected_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    13,
+    15,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "candidate_ids_count": 20,
+  "n_original_chunks": 6900,
+  "n_generation_tasks": 80,
+  "input_sha256": {
+    "qa": "63a8088116e343548079da391fdeb814f9d6b634ec451da6c80bf9de604cc6cd",
+    "paraphrases": "4e1bc0a1e9731a864ed6f0a9b8cdc3b006724df720b57f3b4f204a6982d3dc37",
+    "p0_ranks": "5ded1f649975a15ef238e1cbd9b2504656355aa5d8ed17db862ff371129ee6d2",
+    "p5_ranks": "15a5352f8b81f4539aceb695003ab665b95e3814a2c04eeb32ecc225e6c04f63",
+    "p67_ranks": "787199422e0e97f6255fc537968dfb448cff3c3d9415b1c608274b4b39a3de81",
+    "p0_chunks": "1fce41571ca46ccca48c9aaf2fc07013aa7fe6bd215305350365eb451a73fae8"
+  },
+  "selected_audit_sha256": "d18c365603a5cbe9c3f8fa1720348bdebf252541f1f3a6c3f3216bac6739c7f5",
+  "input_paths": {
+    "qa": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\SPAmazon-QA.json",
+    "paraphrases": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\personas_gpt6\\P0_P5_P6_P7_GPT6_130.csv",
+    "audit": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\personas_gpt6\\auditoria_automatica_v1\\auditoria_390.csv",
+    "triads": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\personas_gpt6\\auditoria_automatica_v1\\trios_favoraveis_auto.csv",
+    "p0_ranks": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\raw\\controlled_rankings.csv",
+    "p5_ranks": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\personas_gpt6\\recuperacao_exploratoria_p5\\todos_130\\rankings.csv",
+    "p67_ranks": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\personas_gpt6\\recuperacao_exploratoria\\todos_130\\rankings.csv",
+    "p0_chunks": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\data\\reference\\p0_chunks.jsonl"
+  },
+  "prompt_template_sha256": "f4310bf1e6d0a9f8ebad375b79eb5f9df4cab3fda3e13f1de2cc6b903603668e",
+  "generation_parameters": {
+    "seed": 42,
+    "temperature": 0.1,
+    "max_tokens": 384,
+    "n_ctx": 4096,
+    "n_gpu_layers": 0,
+    "repeat_penalty": 1.15,
+    "top_p": 0.9,
+    "top_k": 40,
+    "stop": [
+      "</s>",
+      "Question:",
+      "[INST]"
+    ],
+    "n_threads": 8,
+    "n_batch": 128,
+    "progress_every": 32,
+    "use_mmap": true,
+    "bos_strategy": "runtime_adds_one_BOS",
+    "backend": "llama_cpp_direct_stream"
+  },
+  "audit_limit": "Somente parecer FAVORAVEL_AUTO, não equivalência aprovada por humano.",
+  "retrieval": "P0 histórico, P5/P6/P7 rankings congelados; Top-5 com textos ORIGINAIS P0 por variante.",
+  "model": {
+    "path": "C:\\TCCII\\MODELO\\ClimateChat.i1-Q4_K_M.gguf",
+    "size_bytes": 4549684512,
+    "mtime_ns": 1774809461148027400
+  },
+  "created_utc": "2026-11-05T01:24:01.800432+00:00",
+  "python_version": "3.13.3"
+}

@@ -1,0 +1,221 @@
+# Análise integral — Experimento A de reformulação de consultas (INF 791)
+
+**Data de consolidação:** 06/11/2026  
+**Dados:** SPAmazon-QA/SPA, 130 consultas por condição de recuperação; piloto curado automaticamente com 20 questões × 4 formulações = 80 respostas.  
+**Âmbito:** P0 original, P5 paráfrase neutra GPT-6, P6 linguagem leiga GPT-6, P7 estilo pesquisador GPT-6.  
+**Status das inferências:** exploração de amostra selecionada; julgamento LLM único; não validado por humanos.
+
+## Sumário executivo
+
+1. A etapa de geração foi concluída: **80/80** respostas e **80/80** avaliações pareadas, com correspondência exata de conteúdo e hashes entre `answers.jsonl` e `avaliacao_80.csv`.
+2. A reformulação da pergunta altera o conjunto recuperado: entre as 20 questões do piloto, os contextos Top-5 de P5, P6 e P7 compartilham em média **3,80**, **3,55** e **3,65** chunks com P0. O experimento avalia o RAG completo e não isola a etapa de geração.
+3. **P6** obteve a maior média factual (4,05), mas não a maior média de coerência ou completude. **P0** obteve coerência 4,95 e apenas um truncamento (5%).
+4. Os testes pareados globais por permutação não sustentam superioridade confirmatória: **p ajustado por Holm = 0,1879 (factual), 0,5130 (completude), 0,0603 (coerência)**.
+5. A discrepância entre clareza e verdade é substantiva: **14/80 respostas** tinham coerência ≥4 e correção factual ≤2. A Q3/P7 obteve 1/1/5 por responder fluentemente sobre outro contexto territorial.
+6. Os **17 truncamentos** por limite de 384 tokens permanecem na amostra; diferenças nos scores associadas a truncamento são descritivas, não causais.
+
+## 1. Proveniência e integridade
+
+### 1.1 Artefatos conferidos
+
+| Artefato | Papel | Verificação |
+|---|---|---|
+| `answers.jsonl` | 80 respostas, IDs Top-5, fontes, hashes e diagnósticos | 80 pares únicos; `response_sha256` válido em todos |
+| `judge_inputs_PENDENTE.csv` | Entradas congeladas para avaliação | Hash confere com manifesto do juiz |
+| `manifest.json` | Modelo, contexto, amostragem e decodificação | Hash confere com manifesto do juiz |
+| `avaliacao_80.csv` | 80 notas e justificativas com associação ao par questão-variante | 80 pares únicos; conteúdo das 80 respostas idêntico ao JSONL |
+| `manifest_juiz.json` | Identidade e protocolo do juiz | Rubrica e cegamento documentados |
+| `trios_favoraveis_auto.csv` | Lista de 20 questões com três pareceres favoráveis na triagem automática | 20 IDs correspondem exatamente aos 20 IDs avaliados |
+| `rankings.csv` P5 e P6/P7 | Top-10 de 390 consultas no índice P0 | 1.300 linhas por variante, 130 IDs por variante |
+
+**SHA-256 congelados:** `answers.jsonl = 3bf0313699301fc140926ce07ce368ee2647e86da6cb46fd9b8a18467a0b703d`; `model_sha256 = ebc1031587b4688902dcdc375f62d9be1d6796d2754a7145b34e8d7ee6a8a2af`; `source_prompts_sha256 = d49b8543df610fb5aa5654eb455d50f4dc9ce68d1e5054076d929b8f7c5a07cc`; `rubric_sha256 = 08dcc54d747b87d41fcb3707730046ed7a0d04fb66697555866dc75f1b9bed4b`.
+
+### 1.2 Seleção e distribuição
+
+As 20 questões selecionadas automaticamente são `1, 2, 3, 4, 5, 10, 13, 15, 16, 17, 18, 21, 22, 23, 25, 26, 27, 28, 29, 30`.
+
+- Por tipo: **11 Direct**, **9 Indirect**.
+- Por dificuldade: **10 Hard**, **6 Medium-Low**, **3 Medium-High**, **1 Easy**.
+- P0, P5, P6 e P7 têm **20 respostas cada**, sem valores ausentes ou duplicações.
+
+Esta seleção foi feita a partir de 390 paráfrases submetidas a uma triagem semântica automática de duas passagens, não de uma validação humana. Como são casos selecionados por parecer favorável, **não representam amostra aleatória** das 130 perguntas.
+
+## 2. Metodologia por estágio
+
+### 2.1 Reformulação e recuperação
+
+A transformação afeta apenas o **texto de entrada da consulta**, mantendo o índice P0 (ChromaDB, `all-mpnet-base-v2`) e o corpus original. O gabarito e o capítulo-alvo não entram na consulta. Foram executadas 130 buscas por condição P5, P6 e P7; a condição P0 histórica é apresentada como baseline do mesmo índice. O rótulo de acerto é **capítulo de origem**, uma *proxy*, não anotação de relevância de todos os chunks.
+
+### 2.2 Geração RAG
+
+Foram congelados 80 prompts com 5 trechos originais P0 por pergunta-variante (ranking distinto conforme recuperação), com `ClimateChat.i1-Q4_K_M.gguf`, `n_ctx=4096`, `max_tokens=384`, seed 42, `temperature=0.1`, `top_p=0.9`, `top_k=40`, `repeat_penalty=1.15`; backend `llama-cpp-python 0.3.36` com CUDA na Tesla T4. A resposta de uma condição não foi utilizada na geração das demais.
+
+### 2.3 Juiz LLM
+
+O `openai/gpt-oss-120b` via Groq recebeu pergunta, gabarito e resposta candidata, **sem variante, ID ou motivo de parada**. Atribuiu notas Likert 1–5 de **correção factual**, **completude** e **coerência**, com justificativa textual. Parâmetros: `temperature=0.0`, seed 42, `reasoning_effort=medium`, `max_completion_tokens=2048`. Há apenas **um julgamento por resposta**, sujeito a variação e viés do avaliador. O juiz não teve acesso aos chunks brutos para uma auditoria específica de fidelidade às fontes.
+
+## 3. Recuperação — 130 perguntas por condição
+
+| Condição | Chapter Hit@1 | Chapter Hit@3 | Chapter Hit@5 | Chapter Hit@10 |
+|---|---:|---:|---:|---:|
+| P0 (baseline histórica) | 79,23% | 90,00% | 93,08% | 95,38% |
+| P5 | 79,23% | 89,23% | 94,62% | 95,38% |
+| P6 | 75,38% | 86,92% | 90,77% | 92,31% |
+| P7 | 78,46% | 88,46% | 94,62% | 95,38% |
+
+**Leitura:** P5 manteve Hit@1 de P0 e elevou o Hit@5 em 1,54 ponto percentual; P6 apresentou perdas em todas as posições listadas; P7 apresentou Hit@5 numericamente maior que P0, mas Hit@1 um pouco inferior. São comparações **descritivas**: não há neste relatório um teste pareado global de recuperação que autorizasse declarar diferenças estatísticas.
+
+![Hit@k em 130 questões](../results/analise_experimento_A/fig_retrieval_130_parafrases.png)
+
+### Sobreposição do Top-5 nas 20 questões
+
+| Reformulação | Média de chunks em comum com P0 | Máximo possível |
+|---|---:|---:|
+| P5 | 3,80 | 5 |
+| P6 | 3,55 | 5 |
+| P7 | 3,65 | 5 |
+
+Os 5 chunks de cada variante são os congelados antes da geração, sem limpeza posterior. **É incorreto dizer que todas as personas viram exatamente os mesmos trechos**; apenas o corpus e a regra de recuperação são os mesmos.
+
+## 4. Qualidade — resultados do juiz
+
+### 4.1 Médias e dispersões
+
+| Variante | N | Factual (média ± DP) | Completude (média ± DP) | Coerência (média ± DP) |
+|---|---:|---:|---:|---:|
+| P0 | 20 | 3,80 ± 1,40 | 3,80 ± 1,28 | 4,95 ± 0,22 |
+| P5 | 20 | 3,85 ± 1,39 | 3,40 ± 1,43 | 4,35 ± 0,88 |
+| P6 | 20 | 4,05 ± 1,15 | 3,65 ± 1,18 | 4,55 ± 0,76 |
+| P7 | 20 | 3,45 ± 1,39 | 3,40 ± 1,50 | 4,50 ± 0,89 |
+
+> Os valores de DP são dispersões **entre respostas deste piloto**, não erro de julgamento do modelo e não intervalo de confiança.
+
+![Qualidade por variante](../results/analise_experimento_A/fig_qualidade_variantes.png)
+
+### 4.2 Conclusões descritivas por critério
+
+**Factualidade:** P6 apresenta a maior média (4,05) e P7 a menor (3,45). O empate entre condições em muitas questões e a baixa amostra impedem declarar uma vantagem geral.
+
+**Completude:** P0 tem a maior média (3,80); P5/P7 ficam em 3,40. A comparação P6 vs P0 indica diferença média de −0,15 ponto, pequena relativamente à variabilidade entre questões.
+
+**Coerência:** P0 tem média 4,95, com 19/20 notas máximas. P5 obteve 4,35; P6, 4,55; P7, 4,50. O juiz penalizou repetição, inserção de legendas e truncamentos, mas foi possível receber coerência alta com conteúdo factualmente errado.
+
+## 5. Truncamento, duração e discordância entre critérios
+
+| Condição | Terminou por `stop` | Terminou por `length` | Percentual truncado |
+|---|---:|---:|---:|
+| P0 | 19 | 1 | 5% |
+| P5 | 13 | 7 | 35% |
+| P6 | 15 | 5 | 25% |
+| P7 | 16 | 4 | 20% |
+| **Total** | **63** | **17** | **21,25%** |
+
+![Truncamentos](../results/analise_experimento_A/fig_truncamento_variantes.png)
+
+- Tempo somado das 80 inferências do modelo: **702,07 segundos (~11,7 minutos)** de tempo reportado por resposta; não corresponde ao tempo de montagem de ambiente, auditoria ou chamadas do juiz.
+- A coerência média das 17 respostas terminadas por `length` foi **3,53**, contra **4,87** nas 63 terminadas por `stop`. Trata-se de associação **não controlada** (as variantes estão desbalanceadas quanto ao truncamento).
+- Em sentido contrário, a correção factual média das respostas truncadas foi **4,06**, contra **3,71** nas respostas `stop`; **não equiparar truncamento a erro factual**.
+- A auditoria identificou **14 de 80 respostas** com **coerência ≥4 e factual ≤2**. Esse indicador reflete discordância entre duas notas do mesmo juiz, não uma avaliação independente da veracidade.
+
+![Factualidade vs coerência](../results/analise_experimento_A/fig_factual_vs_coerencia.png)
+
+## 6. Comparações pareadas por questão
+
+A unidade de pareamento é **uma pergunta com quatro condições**. Há 20 blocos independentes apenas sob a suposição de que as perguntas selecionadas constituem unidades analíticas distintas. Os 80 julgamentos **não** são 80 perguntas independentes.
+
+### 6.1 Diferenças versus P0 (variante menos original)
+
+| Critério | Comparação | Δ médio | P5/P6/P7 melhor | Empates | P5/P6/P7 pior |
+|---|---|---:|---:|---:|---:|
+| Factual | P5 − P0 | +0,05 | 4 | 14 | 2 |
+| Factual | P6 − P0 | +0,25 | 9 | 8 | 3 |
+| Factual | P7 − P0 | −0,35 | 6 | 8 | 6 |
+| Completude | P5 − P0 | −0,40 | 4 | 10 | 6 |
+| Completude | P6 − P0 | −0,15 | 5 | 9 | 6 |
+| Completude | P7 − P0 | −0,40 | 4 | 9 | 7 |
+| Coerência | P5 − P0 | −0,60 | 0 | 13 | 7 |
+| Coerência | P6 − P0 | −0,40 | 0 | 15 | 5 |
+| Coerência | P7 − P0 | −0,45 | 0 | 15 | 5 |
+
+Nos testes exploratórios de sinal aleatorizado (inversão exata dos sinais dos deltas não nulos, hipóteses de troca de sinais), a comparação mais extrema foi coerência **P5 − P0**: `p bruto = 0,015625`; após Holm para **nove comparações** `p ajustado = 0,140625`. Nenhuma comparação individual resistiu a essa correção. Os intervalos de confiança bootstrap percentílicos dos deltas estão no CSV `comparacoes_pareadas.csv`, mas devem ser lidos com cautela pela seleção e pelo limite discreto da escala.
+
+### 6.2 Testes globais Friedman
+
+O teste Friedman mantém o pareamento de quatro condições para cada uma das 20 perguntas. Como muitas notas empatam, a estatística foi corrigida para empates e o valor-p foi estimado por **99.999 permutações internas a cada pergunta** (seed `20261106`, com deslocamento determinístico por critério).
+
+| Critério | χ² Friedman | p permutação | Holm para 3 critérios | Kendall W |
+|---|---:|---:|---:|---:|
+| Correção factual | 6,3451 | 0,0940 | 0,1879 | 0,1058 |
+| Completude | 2,3588 | 0,5130 | 0,5130 | 0,0393 |
+| Coerência | 9,2687 | 0,0201 | 0,0603 | 0,1545 |
+
+**Resultado inferencial:** coerência apresenta um sinal nominal (`p≈0,0201`), porém **não é significativo após Holm para os três critérios** (`p≈0,0603`, `α=0,05`). Factualidade e completude não apresentaram evidência global de diferença. O resultado não prova equivalência, apenas insuficiência de evidência de diferença sob este desenho.
+
+## 7. Casos qualitativos auditados
+
+### 7.1 Q1 — carbono florestal (valores e PDF ruidoso)
+
+O gabarito informa aproximadamente **90 Pg C na biomassa aérea/subterrânea e 150–200 Pg C no total incluindo o solo**. P0 recebeu **5/5/5**. P5 e P6 preservaram os números, mas continuaram copiando fragmentos de uma legenda de figura extraída do PDF; ambas terminaram por `length` e obtiveram coerência **3/5**. P7 alterou indevidamente os estoques, recebeu **2/3/2**, mesmo encerrando por `stop`. A legenda ruidosa estava presente **nos quatro prompts** — sua presença não é causada pela variante em si.
+
+### 7.2 Q3 — resposta fluente sobre assunto errado
+
+A pergunta trata do conhecimento camponês para planejamento territorial em Caquetá (Colômbia), com resolução de conflito fundiário e criação de Zona de Reserva Camponesa. P7 respondeu sobre o plano de vida Misak, e o juiz atribuiu **factual 1, completude 1 e coerência 5**. É um caso evidente de **resposta formalmente clara que não atende ao conteúdo solicitado**.
+
+### 7.3 Q21 — áreas úmidas e unidades
+
+O gabarito apresenta cerca de **8,4 × 10⁵ km²** e **17%** da região amazônica de terras baixas, com destaque para Madeira e Rio Negro. Em múltiplas variantes surgem valores, áreas ou percentuais divergentes. A anotação de P0 **1/5/5** pelo juiz merece revisão humana futura, porque contém uma disparidade expressiva entre factualidade e completude; a análise preserva o resultado bruto, sem corrigi-lo seletivamente.
+
+### 7.4 Q27 — recomendações da Living Amazon Vision
+
+P0 e P5 receberam **1/1/5**, P6 **3/2/5**, P7 **2/1/5**. Várias respostas descrevem valores gerais de sustentabilidade e justiça, mas omitem recomendações específicas do gabarito. Clareza e alinhamento temático não bastam para atender uma pergunta factual enumerativa.
+
+### 7.5 Q29 — solos e intemperismo
+
+O gabarito contrasta **ferralsolos muito intemperizados, pobres em nutrientes no leste**, com **solos mais jovens e férteis no oeste**. P0 recebeu **5/5/5**; P5 **1/1/3**; P6 **2/2/3** (truncada); P7 **2/1/3** (truncada). É uma diferença localizada importante e um exemplo de possível deslocamento de contexto após reformulação.
+
+### 7.6 Q30 — desempenho positivo da linguagem leiga
+
+Para o papel produtivo das cidades na Living Amazon Vision, P6 recebeu **5/5/5**, superior a P0 **4/3/5**. Essa questão evita uma interpretação unilateral de que toda reformulação seja prejudicial.
+
+## 8. Relação com P0–P4 e com o TCC
+
+Os resultados anteriores de P0–P4 envolvem **transformações também no corpus/índice**, 130 perguntas e 32 casos críticos downstream com **outra rubrica**. A extensão GPT-6 usa o **mesmo índice P0** e altera somente a consulta; a avaliação considera 20 questões com três critérios. Comparar diretamente médias de juízes de protocolos distintos é metodologicamente inadequado. Os números históricos de P0–P4 são mantidos no `README.md` e em `docs/registro_experimental.md`, como etapas separadas.
+
+Além disso, `docs/P5_QUERY_REWRITING.md` descreve um **protótipo P5-Ollama/Qwen**, diferente da **P5-GPT6 neutra** usada aqui. A identidade da variante deve incluir o gerador, o prompt e o hash do lote congelado.
+
+## 9. Limitações e ameaças à validade
+
+1. **Amostragem e equivalência:** somente 20 das 130 perguntas foram selecionadas por três pareceres automáticos favoráveis; não houve verificação humana. A inferência se restringe a esse piloto.
+2. **Juiz único:** o mesmo modelo atribui todos os escores; não medimos concordância interavaliadores, estabilidade entre repetições ou calibração frente a especialistas.
+3. **Rubrica orientada pelo gabarito:** factualidade é concordância com a resposta esperada, não aferição independente de cada fato científico ou de fundamentação em chunks.
+4. **Recuperação não constante entre variantes:** os Top-5 diferem e afetam a geração; não se pode isolar o efeito puramente estilístico no gerador nem fazer afirmações causais sobre a persona.
+5. **Ruído documental:** a extração de PDF incluiu legendas fragmentadas e ruído; esses chunks foram preservados por decisão de protocolo, inclusive após detecção de casos problemáticos.
+6. **Limite de geração:** 384 tokens causaram 17 interrupções; não executamos uma condição com limite maior ou política de recorte padronizado.
+7. **Multiplicidade e exploração:** os testes são pós-coleta, com três critérios e nove pós-comparações. O resultado nominal em coerência perde significância após ajuste; não há alegação confirmatória.
+8. **Contexto computacional:** quantização GGUF, backend CUDA, parâmetros e prompt específico influenciam os resultados; não generalizar para outros modelos ou infraestruturas.
+9. **Cotas da API:** ocorreram `RateLimitError` transitórios durante a avaliação, com retentativas bem-sucedidas; isso não alterou a contagem final de 80 julgamentos.
+10. **Reprodutibilidade:** a seed fixa não garante identidade bit a bit em outros runtimes/GPUs ou entre provedores de API.
+
+## 10. Conclusões e implicações
+
+**RQ4 — recuperação:** a reformulação de consulta pode preservar os acertos de capítulo no agregado, mas alterar a composição dos chunks. A forma leiga (P6) reduziu o Hit@1 para 75,38% nas 130 perguntas, comparado a 79,23% da baseline.
+
+**RQ4 — geração:** não houve ranking universal de formulações. P6 foi descritivamente melhor em correção factual média (4,05), P0 em coerência (4,95) e completude (3,80); P5 foi mais vulnerável ao limite de tokens (7/20). O conjunto não sustentou superioridade global após correção estatística.
+
+**Contribuição para PLN:** a avaliação multidimensional é essencial porque clareza e factualidade divergem em casos concretos. Um pipeline de avaliação que olhe apenas coerência pode aprovar respostas erradas. Qualidade do retrieval, do contexto e da geração precisam ser rastreadas separadamente.
+
+**Próximo produto acadêmico:** artigo científico de até 10 páginas no formato exigido pela INF 791; apresentar primeiro os resultados P0–P4 do estudo principal, depois as extensões RQ3/RQ4 como exploratórias, com discussão das limitações e uso ético de GPT-6, ClimateChat e juiz LLM.
+
+## 11. Código e tabelas reproduzíveis
+
+`scripts/analyze_experiment_a.py` verifica os 80 pares e hashes, gera distribuições, diferenças pareadas, intervalos bootstrap, testes Friedman por permutação, Holm e quatro figuras. Não chama nenhum modelo externo e não modifica as respostas originais. A execução mínima é:
+
+```bash
+python scripts/analyze_experiment_a.py \
+  --avaliacao inputs/avaliacao_80.csv \
+  --answers inputs/answers.jsonl \
+  --manifest-juiz inputs/manifest_juiz.json \
+  --out results/analise_experimento_A
+```
+
+Os CSVs e PNGs auditados estão em `results/analise_experimento_A/`. Os rankings são opcionais para reprodução integral de Hit@k. O arquivo `metricas_auditadas.json` é a representação estruturada que fundamenta este relatório.

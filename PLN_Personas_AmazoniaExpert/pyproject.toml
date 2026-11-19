@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pln-amazonia-personas"
+version = "0.1.0"
+description = "Experimento de recuperação densa P0-P7, com paráfrases e personas no SPAmazon-QA"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+retrieval = ["chromadb>=0.5,<2", "sentence-transformers>=3,<6", "spacy>=3.7,<4", "nltk>=3.8,<4", "numpy>=1.26,<3", "matplotlib>=3.8,<4"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+pln-amazonia = "pln_experiment.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

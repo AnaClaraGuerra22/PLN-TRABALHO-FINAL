@@ -1,0 +1,20 @@
+{
+  "evaluation_type": "EXPLORATORIA_NAO_AUDITADA",
+  "generator": "GPT-6 via ChatGPT",
+  "variant": "P5 (paráfrase neutra)",
+  "csv": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\personas_gpt6\\review_P5_GPT6_PENDENTE.csv",
+  "csv_sha256": "a20404d2656bfc2feb2f85c4831bfa2abfb37bb164ccec956a216cbe9c2a3ec2",
+  "original_questions_sha256": "39cff97c889abaa487a4d8937c30c180b39619b8080b5d506a9771750b1fed4c",
+  "p0_history": "C:\\Users\\anacl\\OneDrive\\Área de Trabalho\\MESTRADO\\I periodo\\INF 791 - PLN\\TRAB FINAL\\results\\raw\\controlled_rankings.csv",
+  "p0_history_sha256": "5ded1f649975a15ef238e1cbd9b2504656355aa5d8ed17db862ff371129ee6d2",
+  "p0_database": "C:\\PLN_EXPERIMENTOS\\VECTOR_DB_CONTROLLED\\P0",
+  "chroma_collection": "langchain",
+  "n_chunks": 6900,
+  "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+  "embedding_dimension": 768,
+  "n_questoes": 130,
+  "top_k": 10,
+  "proxy": "capitulo_alvo, não relevância dos chunks individualmente",
+  "warning": "A equivalência semântica das paráfrases não foi validada independentemente.",
+  "run_utc": "2026-10-25T00:34:53.916703+00:00"
+}
