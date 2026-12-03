@@ -2,6 +2,30 @@
 
 Trabalho final da disciplina **INF 791 — Processamento de Linguagem Natural**, desenvolvido a partir do corpus, benchmark e sistema RAG do projeto **AmazoniaExpert.IA**.
 
+## Artigo em revisão — fontes definitivas do Experimento II (P0/P5/P6/P7)
+
+O artigo **“Efeitos das Transformações Linguísticas na Recuperação e nas Respostas de um Sistema RAG sobre a Amazônia”** utiliza dois conjuntos distintos: o Experimento I (P0–P4, pré-processamento clássico) e o **Experimento II final** (P0/P5/P6/P7, paráfrases geradas por GPT-6 com o índice P0 fixo).
+
+Para reproduzir os resultados **do Experimento II que aparecem no artigo**, usar:
+
+| Finalidade no artigo | Fonte definitiva |
+|---|---|
+| Chapter Hit@1/3/5/10 das 130 consultas (Tabela 2) | [`results/personas_gpt6/analise_consolidada/resultados_pln_130.csv`](results/personas_gpt6/analise_consolidada/resultados_pln_130.csv) |
+| Perguntas originais e paráfrases P5/P6/P7 | [`results/personas_gpt6/personas_gpt6/`](results/personas_gpt6/personas_gpt6/) e [`results/personas_gpt6/P0_P5_P6_P7_GPT6_130.csv`](results/personas_gpt6/P0_P5_P6_P7_GPT6_130.csv) |
+| Auditoria semântica parcial e seleção dos 20 casos | [`results/personas_gpt6/auditoria_automatica_v1/`](results/personas_gpt6/auditoria_automatica_v1/) |
+| As 80 respostas do ClimateChat e configuração de geração | [`results/personas_gpt6/geracao_rag_colab_cuda_final/`](results/personas_gpt6/geracao_rag_colab_cuda_final/) |
+| As 80 notas individuais e o resumo das médias (Tabela 3) | [`results/personas_gpt6/avaliacao_juiz_final/`](results/personas_gpt6/avaliacao_juiz_final/) |
+| Figuras 1 (médias e IC bootstrap) e 5 (coerência × factualidade), e sobreposição Top-5 | [`results/personas_gpt6/figuras_artigo/`](results/personas_gpt6/figuras_artigo/) |
+| Procedimento, limites e identificação dos arquivos | [`docs/EXPERIMENTO_II_FINAL.md`](docs/EXPERIMENTO_II_FINAL.md) |
+
+**Atenção às versões históricas de P5:** o arquivo `results/metrics/P5_resumo_metricas_para_artigo.csv`, a pasta `results/p5/` e outros artefatos do P5 por Qwen/Ollama correspondem a execuções anteriores e **não são a fonte da Tabela 2 do artigo atual**.
+
+O piloto de geração foi feito com **20 questões selecionadas de modo não aleatório**, 80 respostas e um julgamento automático por resposta. Os resultados desse subconjunto não devem ser apresentados como estimativa representativa das 130 questões. A seção abaixo documenta o experimento P0–P4 e a extensão histórica, que continuam preservados no repositório.
+
+---
+
+
+
 ## 1. Objetivo e questões de pesquisa
 
 O projeto investiga como estratégias clássicas de pré-processamento linguístico afetam a recuperação semântica baseada em embeddings contextuais em um corpus científico sobre a Amazônia.
@@ -931,7 +955,7 @@ PLN-TRABALHO-FINAL/
 
 ### Fase atual
 
-**Etapa experimental encerrada. Próxima fase: redação do artigo científico final no Overleaf e preparação posterior da apresentação.**
+**Os experimentos estão concluídos; o artigo com P0–P7 está em revisão no Overleaf.** As seções anteriores registram o histórico P0–P4 e sua análise downstream.
 
 Não estão previstas novas variantes, novos encoders ou novas avaliações com outro Juiz LLM apenas para modificar os resultados observados.
 
