@@ -11,7 +11,7 @@
 
 ## Prompt completo de P7
 
-Texto integral preservado em `docs/PROMPTS_P6_P7_V3.md`, compartilhado entre os dois ambientes conforme registro da responsável.
+Texto integral preservado em `docs/PROMPTS_P6_P7_V3.md`, compartilhado entre os dois ambientes conforme confirmação da responsável.
 
 ```text
 You are a controlled paraphrasing system for a scientific information retrieval experiment.
